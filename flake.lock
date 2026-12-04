@@ -76,6 +76,26 @@
         "type": "github"
       }
     },
+    "eglantine": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795970885,
+        "narHash": "sha256-5YfcTwnXkW2mSZ26HkrMXIMB4teUjdkRUYlhem9iLMU=",
+        "owner": "Eglantine-Community",
+        "repo": "Eglantine",
+        "rev": "7c288d1f37f712e20318c92846d9c45fdd5a944d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Eglantine-Community",
+        "repo": "Eglantine",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "locked": {
         "lastModified": 1733328505,
@@ -363,6 +383,7 @@
         "agenix": "agenix",
         "autoclicke-rs": "autoclicke-rs",
         "chaotic": "chaotic",
+        "eglantine": "eglantine",
         "home-manager": "home-manager_2",
         "librepods": "librepods",
         "luciole": "luciole",
@@ -370,8 +391,25 @@
         "noctalia": "noctalia",
         "noctalia-plugins-community": "noctalia-plugins-community",
         "noctalia-plugins-official": "noctalia-plugins-official",
+        "selevet-eglantine": "selevet-eglantine",
         "umbriel": "umbriel",
         "zen-browser": "zen-browser"
+      }
+    },
+    "selevet-eglantine": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794001393,
+        "narHash": "sha256-N8q0N2uQ74/SGRn2VELH6mMBYylTR3faBzYBJH9brrY=",
+        "owner": "sylvieistaken",
+        "repo": "selevet-eglantine",
+        "rev": "e43eaf27ba1050f3bd5ca0d9ef64f94c950a0963",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sylvieistaken",
+        "repo": "selevet-eglantine",
+        "type": "github"
       }
     },
     "systems": {

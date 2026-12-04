@@ -49,6 +49,9 @@
     appimage = {
       enable = true;
       binfmt = true;
+      # libdecor isn't in appimage-run's default fhs libs; sdl3 links it directly
+      # (needed by the dkb recomp setup, which runs the game to translate shaders)
+      package = pkgs.appimage-run.override { extraPkgs = p: [ p.libdecor ]; };
     };
     gamescope.enable = true;
     luciole.enable = true;

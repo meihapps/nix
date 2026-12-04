@@ -11,6 +11,15 @@
       url = "github:meihapps/autoclicke-rs";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # eglantine supplies the nix builder; selevet is the source tree it builds
+    eglantine = {
+      url = "github:Eglantine-Community/Eglantine";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    selevet-eglantine = {
+      url = "github:sylvieistaken/selevet-eglantine";
+      flake = false;
+    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -38,7 +47,7 @@
     };
   };
 
-outputs = inputs@{ self, agenix, chaotic, home-manager, nixpkgs, zen-browser, ... }:
+outputs = inputs@{ self, agenix, chaotic, eglantine, home-manager, nixpkgs, zen-browser, ... }:
 let
   remoteHostsFor = name: builtins.filter (h: h != name) (builtins.attrNames self.nixosConfigurations);
   remoteHosts = remoteHostsFor "happuter";
