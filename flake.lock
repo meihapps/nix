@@ -378,6 +378,26 @@
         "type": "github"
       }
     },
+    "recomplauncher": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796759092,
+        "narHash": "sha256-UQWepbjgvLPgRl5nk/jeMMzn3/YBGN3JW2ljwVZvalg=",
+        "owner": "elripalda",
+        "repo": "RecompLauncher",
+        "rev": "faa61d7ba6d1de28eff12605809dd734ba6de4b4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "elripalda",
+        "repo": "RecompLauncher",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
@@ -391,6 +411,7 @@
         "noctalia": "noctalia",
         "noctalia-plugins-community": "noctalia-plugins-community",
         "noctalia-plugins-official": "noctalia-plugins-official",
+        "recomplauncher": "recomplauncher",
         "selevet-eglantine": "selevet-eglantine",
         "umbriel": "umbriel",
         "zen-browser": "zen-browser"

@@ -39,6 +39,10 @@
       url = "github:noctalia-dev/official-plugins";
       flake = false;
     };
+    recomplauncher = {
+      url = "github:elripalda/RecompLauncher";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";

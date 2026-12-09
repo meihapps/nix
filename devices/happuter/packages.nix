@@ -38,44 +38,60 @@ let
         ${selevet-eglantine-unwrapped}/$desktop > $out/$desktop
     '';
   };
-
-  # donkey kong bananza static recomp. its setup appimage builds the game from the
-  # dump into dkbDir (outside nix); the result is an fhs binary, so run it in the
-  # same library environment appimage-run uses (vulkan, wayland, audio, sdl deps)
-  dkbDir = "/mnt/happssd/Switch/DKB-Recomp/DKB-Bananza";
-  dkb-bananza-fhs = pkgs.buildFHSEnv (
-    pkgs.appimageTools.defaultFhsEnvArgs
-    // {
-      name = "dkb-bananza";
-      # don't inherit the caller's cwd (bwrap can't enter e.g. /etc/nixos); runScript cds itself
-      chdirToPwd = false;
-      # sdl3 links libdecor directly and the default fhs libs lack it
-      targetPkgs = p: pkgs.appimageTools.defaultFhsEnvArgs.targetPkgs p ++ [ p.libdecor ];
-      runScript = pkgs.writeShellScript "dkb-bananza" ''
-        cd ${dkbDir} && exec ./dkb "$@"
-      '';
-    }
-  );
-  dkb-bananza = pkgs.symlinkJoin {
-    name = "dkb-bananza";
-    paths = [
-      dkb-bananza-fhs
-      (pkgs.makeDesktopItem {
-        name = "dkb-bananza";
-        desktopName = "Donkey Kong Bananza";
-        genericName = "DKB Recomp";
-        exec = "dkb-bananza";
-        icon = "applications-games";
-        categories = [ "Game" ];
-      })
-    ];
-  };
 in
 {
   environment.systemPackages = with pkgs; [
     inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.autoclicke-rs.packages.${pkgs.stdenv.hostPlatform.system}.default
-    dkb-bananza
+    # the dkb recomp's setup.sh builds the game from the dump inside the launcher's
+    # fhs env, so its whole toolchain has to be in there (it checks /usr/include
+    # directly for the headers, hence the .dev outputs)
+    (inputs.recomplauncher.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
+      # the dkb installer sets DOTNET_ROOT to the dir it finds `dotnet` in; in the
+      # fhs env that's /usr/bin (a bare symlink), so msbuild's task host can't find
+      # the runtime. put the real dotnet root first on PATH so it finds that instead
+      steam = pkgs.steam // {
+        buildRuntimeEnv =
+          args:
+          pkgs.steam.buildRuntimeEnv (
+            args
+            // {
+              # also: uv's standalone python looks for /etc/ssl/cert.pem, which nixos
+              # lacks, so its https downloads (vma, fsr4, dlss) fail without this
+              extraProfile = (args.extraProfile or "") + ''
+                export PATH="/usr/share/dotnet:$PATH"
+                export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+              '';
+            }
+          );
+      };
+      extraPkgs =
+        p: with p; [
+          clang
+          lld
+          ninja
+          gnumake
+          sdl3
+          sdl3.dev
+          libopus
+          libopus.dev
+          libvpx
+          libvpx.dev
+          zstd
+          zstd.dev
+          vulkan-headers
+          vulkan-loader
+          vulkan-loader.dev
+          shaderc
+          spirv-tools
+          dotnet-sdk_10
+          uv
+          git
+          # recompia's bundled libkrb5/libgssapi_krb5 need libcom_err, which the
+          # appimage leaves out and the steam runtime doesn't ship
+          e2fsprogs
+        ];
+    })
     glfw3-minecraft
     librepods
     jdk21
