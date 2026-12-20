@@ -172,7 +172,7 @@
       set -U tide_zig_icon ""
     '';
     shellAbbrs = {
-      ls = { expansion = "eza --icons"; position = "anywhere"; };
+      ls = { expansion = "eza --icons always"; position = "anywhere"; };
       cd = "z";
       cdi = "zi";
       cat = { expansion = "bat"; position = "anywhere"; };
