@@ -98,6 +98,7 @@ in
     obsidian
     prismlauncher
     selevet-eglantine
+    umu-launcher
     ungoogled-chromium
     wowup-cf
   ];
