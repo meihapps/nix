@@ -46,8 +46,8 @@ let
   sineBoot = pkgs.fetchFromGitHub {
     owner = "sineorg";
     repo = "bootloader";
-    rev = "e83ebd5f4137731726c759540166906ca646a939";
-    hash = "sha256-JvXNVd0HJ2OtVQuZ3bsOOvJW5VD5TIuZD8zxP1V2Y4Q=";
+    rev = "d3914368981fe71d0829f03dbc7990338d9f5a6d";
+    hash = "sha256-XHbbRYWyZ9clIsllEq3fs4vUiGjHdku3yLVkX6Xt5Hg=";
   };
 
   profilePath = ".config/zen/wxfg1h0x.Default Profile";

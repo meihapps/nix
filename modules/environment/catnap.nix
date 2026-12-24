@@ -2,13 +2,13 @@
 
 stdenv.mkDerivation rec {
   pname = "catnap";
-  version = "unstable-2026-06-23";
+  version = "unstable-2026-11-03";
 
   src = fetchFromGitHub {
     owner = "iinsertNameHere";
     repo = "catnap";
-    rev = "2fc63fefeff20f02df76b8aa5169990581f9edff";
-    sha256 = "14gqnhdqjqn9ddzxhyz0pzmj8anj3wflibxsvnrhsfrvni1gvv8f";
+    rev = "38693b873b2d9f076006db0f5c55a64c35026b19";
+    hash = "sha256-07awin1zL/9BEjrAn9vKd7YXrjip+6ky9+adCvxQPRk=";
   };
 
   nativeBuildInputs = [ nim ];
@@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
     EOF
 
     # nim's nre needs pcre v1, which nixpkgs dropped; replace the two regexes
-    cat > src/catnaplib/noregex.nim << 'EOF'
+    cat > src/common/noregex.nim << 'EOF'
     import std/strutils
 
     proc isBatteryName*(s: string): bool =
@@ -93,11 +93,11 @@ stdenv.mkDerivation rec {
             inc i
     EOF
 
-    substituteInPlace src/catnaplib/platform/probe.nim \
-      --replace-fail 'import nre' 'import ../noregex' \
+    substituteInPlace src/system/probe.nim \
+      --replace-fail 'import nre' 'import ../common/noregex' \
       --replace-fail '.contains(nre.re"^BAT\d+$")' '.isBatteryName'
-    substituteInPlace src/catnaplib/terminal/colors.nim \
-      --replace-fail 'import nre' 'import ../noregex' \
+    substituteInPlace src/common/colors.nim \
+      --replace-fail 'import nre' 'import noregex' \
       --replace-fail 's.replace(nre.re"\e(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])", "")' 'stripAnsi(s)'
   '';
 
@@ -105,7 +105,6 @@ stdenv.mkDerivation rec {
     nim c \
       --nimcache:$TMPDIR/nimcache \
       --cincludes:$(pwd)/src/extern/headers \
-      --path:$(pwd)/src/extern/libraries \
       --passC:-f \
       --mm:arc \
       --threads:on \
@@ -123,6 +122,6 @@ stdenv.mkDerivation rec {
   installPhase = ''
     mkdir -p $out/bin $out/share/catnap
     install -m755 bin/catnap $out/bin/catnap
-    cp config/distros.toml $out/share/catnap/distros.toml
+    cp config/distros.cat $out/share/catnap/distros.cat
   '';
 }

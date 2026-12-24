@@ -11,33 +11,6 @@ let
         $out/share/icons/hicolor/256x256/apps/me.kavishdevar.librepods.png
     '';
   };
-
-  # selevet fork of eglantine (switch 2 emulator); no flake or linux release
-  # upstream, so build its source with eglantine's own nix packaging
-  selevet-eglantine-unwrapped = pkgs.callPackage "${inputs.eglantine}/nix/package.nix" {
-    # a path value, not a store-path string: package.nix appends to it to find the pgo profile
-    src = /. + builtins.unsafeDiscardStringContext inputs.selevet-eglantine.outPath;
-    version = "selevet-${inputs.selevet-eglantine.shortRev}";
-    buildEdenEmulator = inputs.eglantine.lib.${pkgs.stdenv.hostPlatform.system}.buildEdenEmulator;
-    # selevet ships a clang pgo profile (eglantine.profdata); also tune for the ryzen 9600
-    pgo = true;
-    march = "znver5";
-  };
-
-  # its desktop entry still points at "lichii" (the fork it's based on), but the
-  # binary is "selevet", so launchers hide it; rewrite it without a rebuild
-  selevet-eglantine = pkgs.symlinkJoin {
-    name = "selevet-eglantine";
-    paths = [ selevet-eglantine-unwrapped ];
-    postBuild = ''
-      desktop=share/applications/io.github.zortos293.lichii.desktop
-      rm $out/$desktop
-      sed -e 's/^Name=.*/Name=Selevet Eglantine/' \
-          -e 's/^TryExec=.*/TryExec=selevet/' \
-          -e 's/^Exec=lichii/Exec=selevet/' \
-        ${selevet-eglantine-unwrapped}/$desktop > $out/$desktop
-    '';
-  };
 in
 {
   environment.systemPackages = with pkgs; [
@@ -97,7 +70,6 @@ in
     jdk21
     obsidian
     prismlauncher
-    selevet-eglantine
     umu-launcher
     ungoogled-chromium
     wowup-cf
